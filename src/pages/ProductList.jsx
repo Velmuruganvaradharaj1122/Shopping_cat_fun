@@ -3,17 +3,19 @@ import React, { useEffect, useState } from 'react';
 const ProductList = ({ cart, addToCart, removeFromCart }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   // Fetch data from Fake Store API
   useEffect(() => {
     fetch('https://fakestoreapi.com/products')
-      .then((res) => res.json())
+      .then((res) => { if (!res.ok) throw new Error('Product request failed'); return res.json(); })
       .then((data) => {
+        if (!Array.isArray(data)) throw new Error('Invalid product response');
         setProducts(data);
         setLoading(false);
       })
       .catch((err) => {
-        console.error("Error fetching data:", err);
+        setError('Unable to load products. Please refresh to try again.');
         setLoading(false);
       });
   }, []);
@@ -23,6 +25,7 @@ const ProductList = ({ cart, addToCart, removeFromCart }) => {
     return cart.some((item) => item.id === productId);
   };
 
+  if (error) return <p role="alert" className="text-center mt-20">{error}</p>;
   if (loading) {
     return <div className="text-center mt-20 text-xl font-semibold">Loading Products...</div>;
   }
@@ -37,7 +40,7 @@ const ProductList = ({ cart, addToCart, removeFromCart }) => {
             
             {/* Image Section */}
             <div className="h-48 flex justify-center items-center mb-4 bg-white p-2">
-              <img src={product.image} alt={product.title} className="h-full object-contain" />
+              <img loading="lazy" src={product.image} alt={product.title} className="h-full object-contain" />
             </div>
 
             {/* Content Section */}
