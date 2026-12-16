@@ -1,4 +1,3 @@
-import React from 'react';
 import { ShoppingCart, X, Trash2 } from 'lucide-react';
 
 const CartModal = ({ isOpen, onClose, cartItems, onRemoveFromCart }) => {

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { AlertCircle, X } from 'lucide-react';
 
 const Alert = ({ message, onClose }) => {
