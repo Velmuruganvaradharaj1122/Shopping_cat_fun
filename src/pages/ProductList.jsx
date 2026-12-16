@@ -14,7 +14,7 @@ const ProductList = ({ cart, addToCart, removeFromCart }) => {
         setProducts(data);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch(() => {
         setError('Unable to load products. Please refresh to try again.');
         setLoading(false);
       });
