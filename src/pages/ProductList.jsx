@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const ProductList = ({ cart, addToCart, removeFromCart }) => {
   const [products, setProducts] = useState([]);

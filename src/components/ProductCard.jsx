@@ -1,4 +1,3 @@
-import React from 'react';
 import { Plus, Check } from 'lucide-react';
 
 const ProductCard = ({ product, onAddToCart, isInCart }) => {
